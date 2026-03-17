@@ -6,45 +6,6 @@
      <meta name="description" content="An art of WildFlower">
     <title>Wild Flower</title>
     <style>
-        /* Intro overlay */
-        /* #intro {
-            position: fixed;
-            inset: 0;
-            background: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            z-index: 9999;
-            font-family: 'Anonymous Pro', monospace;
-            padding: 20px;
-            color: black;
-            line-height: 1.6;
-            font-size: 18px;
-            opacity: 1;
-            transition: opacity 2s ease;
-        } */
-
-        /* Vignette effect */
-        /* #intro::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.4) 100%);
-            pointer-events: none;
-        } */
-
-        /* Noise effect */
-        /* #intro::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-            opacity: 0.15;
-            mix-blend-mode: overlay;
-            pointer-events: none;
-        } */
-
         canvas#canvas {
             position: fixed;
             top: 0;
@@ -54,139 +15,10 @@
             z-index: 1;
             pointer-events: none;
         }
-
-        /* #intro .message {
-            position: relative;
-            z-index: 1;
-            max-width: 700px;
-        } */
-
-        /* Hide class */
-        /* #intro.hide {
-            opacity: 0;
-            pointer-events: none;
-        } */
-
-        /* Intro overlay */
-        /* #intro {
-            position: fixed;
-            inset: 0;
-            background: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            z-index: 9999;
-            font-family: 'Anonymous Pro', monospace;
-            padding: 20px;
-            color: black;
-            line-height: 1.6;
-            font-size: 18px;
-            opacity: 1;
-            transition: opacity 2s ease;
-            overflow: hidden;
-        } */
-
-        /* Vignette effect */
-        /* #intro::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.4) 100%);
-            pointer-events: none;
-        } */
-
-        /* Noise effect */
-        /* #intro::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-            opacity: 0.15;
-            mix-blend-mode: overlay;
-            pointer-events: none;
-        } */
-
-        /* Gambar bulat */
-        /* #intro .image-wrapper {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            overflow: hidden;
-            margin-bottom: 20px;
-            flex-shrink: 0;
-        } */
-
-        /* #intro .image-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        } */
-
-        /* #intro .message {
-            position: relative;
-            z-index: 1;
-            max-width: 90vw;
-            word-wrap: break-word;
-            font-size: clamp(14px, 2vw, 18px);
-            line-height: 1.6;
-            margin: 0 auto;
-        } */
-
-        /* Fade-out animation */
-        /* @keyframes fadeOut {
-            0% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            100% {
-                opacity: 0;
-                transform: scale(1.1);
-            }
-        } */
-
-        /* #intro.hide {
-            animation: fadeOut 2s forwards ease;
-        } */
-
-        /* Responsive adjustment */
-        /* @media (max-width: 480px) {
-            #intro {
-                padding: 10px;
-            }
-
-            #intro .message {
-                font-size: 14px;
-                line-height: 1.4;
-            } */
-        /* } */
     </style>
 </head>
 
 <body>
-    <!-- Intro Overlay -->
-    <!-- <div id="intro"> -->
-        <!-- image -->
-        <!-- <div class="image-wrapper">
-            <img src="../img/gracia.jpg" alt="Foto" width="120" height="120" loading="lazy">
-        </div> -->
-
-        <!-- <div class="message">
-            Happy birthday gracia.
-            I hope your day is filled with joy, laughter, and everything that makes you happy.
-            May this year bring you quiet joys, kind people, and moments that remind you how loved you are.
-        </div> -->
-    <!-- </div> -->
-    
-    <!-- Audio -->
-    <!-- <audio id="bg-music" loop>
-        <source src="../wildflower.mp3" type="audio/mpeg" >
-        Your browser does not support the audio element.
-    </audio> -->
-
     <div class="render-toggle"
         style="position: fixed; top: 20px; right: 20px; z-index: 10; background: rgba(255,255,255,0.8); padding: 10px; border-radius: 5px; cursor: pointer; font-family: 'Anonymous Pro', monospace; user-select: none;">
         freeze
@@ -405,15 +237,6 @@
 
         window.addEventListener("click", handleClickOrTouch);
         window.addEventListener("touchstart", handleClickOrTouch);
-
-        // // Intro animation
-        // window.addEventListener("load", () => {
-        //     setTimeout(() => {
-        //         const intro = document.getElementById("intro");
-        //         intro.classList.add("hide");
-        //         intro.addEventListener("animationend", () => intro.remove());
-        //     }, 15000);
-        // });
 
         // Initialize Three.js scene
         initScene();

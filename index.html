@@ -24,10 +24,15 @@
         freeze
     </div>
 
+    <button id="music-toggle" type="button"
+        style="position: fixed; top: 65px; right: 20px; z-index: 10; background: rgba(255,255,255,0.8); border: 0; padding: 10px; border-radius: 5px; cursor: pointer; font-family: 'Anonymous Pro', monospace;">
+        play music
+    </button>
+
     <canvas id="canvas"></canvas>
     <!-- Audio -->
-    <audio id="bg-music" loop>
-        <source src="/wildflower.mp3" type="audio/mpeg" >
+    <audio id="bg-music" preload="auto" loop>
+        <source src="./wildflower.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
     <!-- Shaders -->
@@ -170,9 +175,46 @@
 
         const canvasEl = document.querySelector("#canvas");
         const renderToggleEl = document.querySelector(".render-toggle");
+        const musicToggleEl = document.getElementById("music-toggle");
         const audio = document.getElementById("bg-music");
 
         let audioEnabled = false;
+
+        // Start/stop background music only after an explicit user interaction.
+        async function toggleAudio() {
+            if (audio.paused) {
+                try {
+                    audio.volume = 0.5;
+                    await audio.play();
+                    audioEnabled = true;
+                    musicToggleEl.textContent = "pause music";
+                } catch (error) {
+                    audioEnabled = false;
+                    musicToggleEl.textContent = "play music";
+                    console.error("Audio could not be played. Check that wildflower.mp3 exists and is served correctly.", error);
+                }
+            } else {
+                audio.pause();
+                audioEnabled = false;
+                musicToggleEl.textContent = "play music";
+            }
+        }
+
+        musicToggleEl.addEventListener("click", (event) => {
+            event.stopPropagation();
+            toggleAudio();
+        });
+
+        audio.addEventListener("ended", () => {
+            audioEnabled = false;
+            musicToggleEl.textContent = "play music";
+        });
+
+        audio.addEventListener("error", () => {
+            audioEnabled = false;
+            musicToggleEl.textContent = "play music";
+            console.error("Audio file failed to load:", audio.currentSrc);
+        });
 
         const pointer = { x: .65, y: .3, clicked: true };
 

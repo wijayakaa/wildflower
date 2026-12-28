@@ -169,7 +169,7 @@
 <body>
     
     <!-- Audio -->
-    <audio id="bg-music" loop>
+    <audio id="bg-music" loop preload="auto" playsinline>
         <source src="wildflower.mp3" type="audio/mpeg" >
         Your browser does not support the audio element.
     </audio>
@@ -324,6 +324,7 @@
         const audio = document.getElementById("bg-music");
 
         let audioEnabled = false;
+        let audioStartPromise = null;
 
         const pointer = { x: .65, y: .3, clicked: true };
 
@@ -347,24 +348,26 @@
         const backgroundColor = new THREE.Color(0xffffff);
 
         // Audio function
-        async function enableAudio() {
-            if (!audioEnabled) {
-                try {
-                    await audio.play();
+        function enableAudio() {
+            if (audioEnabled || audioStartPromise) return audioStartPromise;
+
+            audioStartPromise = audio.play()
+                .then(() => {
                     audioEnabled = true;
-                } catch (error) {
+                })
+                .catch((error) => {
                     console.error("Failed to start audio:", error);
-                }
-            }
+                })
+                .finally(() => {
+                    audioStartPromise = null;
+                });
+
+            return audioStartPromise;
         }
 
-        function handleClickOrTouch(e) {
-            e.preventDefault();
-            
-            // Enable audio on first click
-            if (!audioEnabled) {
-                enableAudio();
-            }
+        function handlePointerDown(e) {
+            // Start playback directly from the user's first screen interaction.
+            enableAudio();
 
             // Handle render toggle
             if (e.target === renderToggleEl) {
@@ -374,24 +377,13 @@
             }
 
             // Handle flower creation
-            let clientX, clientY;
-            if (e.type === "click") {
-                clientX = e.clientX;
-                clientY = e.clientY;
-            } else if (e.type === "touchstart") {
-                const touch = e.touches[0];
-                clientX = touch.clientX;
-                clientY = touch.clientY;
-            }
-
-            pointer.x = clientX / window.innerWidth;
-            pointer.y = clientY / window.innerHeight;
+            pointer.x = e.clientX / window.innerWidth;
+            pointer.y = e.clientY / window.innerHeight;
             pointer.clicked = true;
             isRendering = true;
         }
 
-        window.addEventListener("click", handleClickOrTouch);
-        window.addEventListener("touchstart", handleClickOrTouch);
+        window.addEventListener("pointerdown", handlePointerDown);
 
         // Intro animation
         window.addEventListener("load", () => {
